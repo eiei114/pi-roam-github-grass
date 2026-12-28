@@ -1,0 +1,267 @@
+/* On the rail's rows' grid: `--rail-row-start` and `--rail-row-end` come from the coding app. */
+.graph,
+.note {
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin: 0;
+	padding-block: var(--semantic-dimension-space-gap-small);
+	padding-inline: var(--rail-row-start, 0px) var(--rail-row-end, 0px);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+/* The rail insets its rows; its foot doesn't. The collapsed sidebar has no room. */
+.atFoot {
+	padding-inline: var(--rail-inset, 0px);
+}
+
+[data-collapsed] .atFoot {
+	display: none;
+}
+
+.graph {
+	--empty: color-mix(in oklab, var(--semantic-color-text-primary) 9%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+/* Its icon ends where the days do, and the line keeps its height. */
+.head > .refresh {
+	flex: none;
+	margin-block: calc((1lh - var(--semantic-dimension-size-small)) / 2);
+	margin-inline-end: calc((var(--semantic-dimension-size-icon-small) - var(--semantic-dimension-size-small)) / 2);
+	color: var(--semantic-color-icon-secondary);
+}
+
+.refresh svg {
+	inline-size: var(--semantic-dimension-size-icon-small);
+	block-size: var(--semantic-dimension-size-icon-small);
+}
+
+.refresh[aria-busy="true"] svg {
+	animation: turn 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.refresh[aria-busy="true"] svg {
+		animation: none;
+		opacity: 0.5;
+	}
+}
+
+@keyframes turn {
+	to {
+		rotate: 1turn;
+	}
+}
+
+.profile {
+	display: block;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.profile:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+.line {
+	overflow: hidden;
+	font-variant-numeric: tabular-nums;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The weeks that don't fit go to further rows, which have no height. */
+.weeks {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(9px, 1fr));
+	grid-template-rows: auto;
+	grid-auto-rows: 0;
+	column-gap: 2px;
+	overflow: hidden;
+	direction: rtl;
+}
+
+.week {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+/* GitHub's greens. */
+.day {
+	aspect-ratio: 1;
+	border-radius: 2px;
+	background: var(--empty);
+}
+
+/* Inside the day: the grid clips what is around it. */
+.day:hover {
+	outline: 1px solid var(--semantic-color-text-primary);
+	outline-offset: -1px;
+}
+
+.day[data-level="1"] {
+	background: light-dark(#9be9a8, #0e4429);
+}
+
+.day[data-level="2"] {
+	background: light-dark(#40c463, #006d32);
+}
+
+.day[data-level="3"] {
+	background: light-dark(#30a14e, #26a641);
+}
+
+.day[data-level="4"] {
+	background: light-dark(#216e39, #39d353);
+}
+
+/* A ranking's row: the rank, and at its end how far the next one is. */
+.rank {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	box-sizing: border-box;
+	inline-size: 100%;
+	min-block-size: var(--semantic-dimension-size-small);
+	margin: 0;
+	padding-block: 0;
+	padding-inline: var(--rail-row-start, 0px) var(--rail-row-end, 0px);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	font-variant-numeric: tabular-nums;
+	text-align: start;
+	cursor: pointer;
+}
+
+.rank:is(:hover, [data-popup-open]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.rank:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+}
+
+.rank > strong {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.popup.popup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(19rem, 90vw);
+	font: var(--semantic-typography-ui-secondary);
+	font-variant-numeric: tabular-nums;
+}
+
+.rivals,
+.chase,
+.metrics {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rivals > li {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	color: var(--semantic-color-text-secondary);
+}
+
+.rivals > .me {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.rivals a {
+	overflow: hidden;
+	color: var(--semantic-color-text-primary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.chase {
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+.chase dt {
+	overflow-wrap: anywhere;
+}
+
+.chase dd {
+	margin: 0;
+	text-align: end;
+}
+
+.chase small,
+.among {
+	display: block;
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.metrics {
+	grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.metrics > li {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	color: var(--semantic-color-text-secondary);
+}
+
+.metrics > .me {
+	color: var(--semantic-color-text-primary);
+	font-weight: var(--semantic-font-weight-ui-selected);
+}
+
+.metrics span + span {
+	text-align: end;
+}
+
+.among a {
+	color: inherit;
+}
+
+.country {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding-block-start: var(--semantic-dimension-space-gap-small);
+	border-block-start: var(--semantic-dimension-border-width-small) solid var(--semantic-color-border-secondary);
+}
+
+/* Alone in its popover, nothing is above it. */
+.country:first-child {
+	padding-block-start: 0;
+	border-block-start: 0;
+}
+
+.country > button {
+	min-inline-size: 0;
+	max-inline-size: 75%;
+}

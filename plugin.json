@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "eiei.github-grass",
+	"version": "0.1.0",
+	"title": "GitHub contributions",
+	"description": "Your GitHub contribution graph in Pi Roam's sidebar, with your rank in your country and what passing the next one takes."
+}
