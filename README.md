@@ -11,7 +11,12 @@ in your country and in the world, and what passing the next one takes.
 pi-roam plugin install npm:pi-roam-github-grass
 ```
 
-Or straight from GitHub: `pi-roam plugin install git:github.com/eiei114/pi-roam-github-grass`.
+If that says `npm isn't available to this Pi`, as the Mac app's Pi Roam does (its Node comes without npm), install from
+GitHub instead:
+
+```sh
+pi-roam plugin install git:github.com/eiei114/pi-roam-github-grass
+```
 
 It needs Pi Roam 1.12.0 or a newer 1.x, and the [GitHub CLI](https://cli.github.com) on the Pi's machine, signed in
 (`gh auth login`). The graph is that account's.
