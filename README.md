@@ -3,11 +3,15 @@
 A [Pi Roam](https://pi.dev/roam) plugin that shows your GitHub contribution graph at the bottom of the sidebar, your rank
 in your country and in the world, and what passing the next one takes.
 
+<img src="https://raw.githubusercontent.com/eiei114/pi-roam-github-grass/main/docs/graph.png" width="303" alt="The contribution graph at the bottom of Pi Roam's sidebar, with the ranks in Japan, worldwide and of all time below it">
+
 ## Install
 
 ```sh
 pi-roam plugin install npm:pi-roam-github-grass
 ```
+
+Or straight from GitHub: `pi-roam plugin install git:github.com/eiei114/pi-roam-github-grass`.
 
 It needs Pi Roam 1.12.0 or a newer 1.x, and the [GitHub CLI](https://cli.github.com) on the Pi's machine, signed in
 (`gh auth login`). The graph is that account's.
@@ -42,6 +46,10 @@ away: `git config --global --remove-section hook.github-grass`.
 
 Below the graph: your rank in your country and in the world, and how many contributions the next rank takes. A click lists who stands around you, the daily count that passes the next one in 30 days, and where
 your last 30 days' pace leads. A year's total loses its oldest day every day; both take that into account.
+
+<img src="https://raw.githubusercontent.com/eiei114/pi-roam-github-grass/main/docs/ranking.png" width="316" alt="The list a click on the country's row opens: who stands around you, and the daily count that passes the next one">
+
+(The other people's names are blurred in this picture only.)
 
 GitHub has no ranking of its own. The people come from two public lists, [Top GitHub
 Users](https://github.com/gayanvoice/top-github-users) and [committers.top](https://committers.top), read once a week;

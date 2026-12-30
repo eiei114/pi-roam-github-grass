@@ -32,23 +32,28 @@ const [major = 0, minor = 0] = (/(\d+)\.(\d+)/.exec(execFileSync("git", ["--vers
 	.map(Number);
 const skip = major > 2 || (major === 2 && minor >= 54) ? false : "git before 2.54 has no hooks in its configuration";
 
-it("reads after a push, by the hook the README gives", { skip }, async () => {
+it("reads after a push, by the hook the README gives", { skip }, async (t) => {
 	assert.match(COMMAND, /touch/);
 	const state = join(root, "state");
 	let read = 0;
 	const watching = await watchPushes(() => read++, join(state, "pi-github-grass"), [50, 200]);
+	// Closed after a failure too: an open watcher keeps the process.
+	t.after(() => watching.close());
+	// macOS can tell of the folder's own making late, which counts as a push.
+	await sleep(600);
+	read = 0;
 	const folder = join(root, "repo");
 	git(root, state, "init", "--bare", "far.git");
 	git(root, state, "init", "repo");
 	git(folder, state, "commit", "--allow-empty", "-m", "one");
-	await sleep(100);
+	await sleep(300);
 	assert.equal(read, 0, "a commit is no push");
 	writeFileSync(join(folder, ".git/hooks/pre-push"), "#!/bin/sh\ntouch own-hook\n", { mode: 0o755 });
 	git(folder, state, "push", "../far.git", "HEAD:main");
-	await sleep(400);
+	for (const end = Date.now() + 5_000; read < 2 && Date.now() < end; ) await sleep(20);
+	await sleep(300);
 	assert.equal(read, 2);
 	assert.ok(existsSync(join(folder, "own-hook")), "the repository's own hook runs too");
-	watching.close();
 });
 
 it("never stops a push, not even without its folder", { skip }, () => {
